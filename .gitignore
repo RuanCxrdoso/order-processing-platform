@@ -1,0 +1,65 @@
+# ==========================================
+# 1. Segredos, Variáveis de Ambiente e Chaves
+# ==========================================
+.env
+.env.*
+!.env.example
+
+# Certificados TLS locais (mkcert / Traefik) e chaves RSA (Authelia)
+*.pem
+*.key
+*.crt
+*.csr
+*.p12
+*.pfx
+infra/traefik/certs/
+infra/traefik/acme.json
+
+# Runtime e segredos locais do Authelia
+infra/authelia/db.sqlite3*
+infra/authelia/notification.txt
+infra/authelia/secrets/
+infra/authelia/*.secret
+
+# ==========================================
+# 2. Python, uv, Testes e Linters
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+build/
+dist/
+*.egg-info/
+
+# Caches de qualidade e cobertura
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# NOTA: uv.lock NÃO está aqui — ele deve ser versionado para builds determinísticos no CI/CD.
+
+# ==========================================
+# 3. Infraestrutura Local, Volumes e Logs
+# ==========================================
+.localstack/
+volumes/
+*.log
+*.tmp
+*.bak
+
+# ==========================================
+# 4. IDEs e Sistema Operacional
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
