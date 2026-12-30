@@ -45,9 +45,9 @@ O sistema demonstra, em escopo controlado e sem _overengineering_ artificial:
 - **Identity Provider (AuthN):** Authelia (container único em Go, configuração declarativa YAML em `infra/authelia/`) atuando como provedor **OIDC 1.0** com emissão de _Access Tokens_ JWT `RS256` (RFC 9068) e endpoint `/jwks.json` consumido internamente pelos microsserviços.
 - **Persistência:** PostgreSQL 16+, SQLAlchemy 2.0 (estilo `async` com `select()`, `Mapped[]`, `mapped_column()`), `asyncpg`, Alembic (template `async` independente por serviço).
 - **Mensageria:** RabbitMQ com cliente assíncrono (`aio-pika` ou `FastStream`).
-- **Object Storage:** AWS S3 via `aioboto3` (LocalStack em dev/CI via `AWS_ENDPOINT_URL`). Bucket 100% privado; entrega de PDF exclusivamente por _Pre-signed URL_ com TTL curto.
+- **Object Storage:** AWS S3 via `aioboto3` (LocalStack em dev/CI via `AWS_ENDPOINT_URL` para acesso interno e `S3_PUBLIC_ENDPOINT_URL` em dev local para assinatura de _Pre-signed URLs_). Bucket 100% privado; entrega de PDF exclusivamente por _Pre-signed URL_ com TTL curto.
 - **API Gateway & Redes:** Traefik v3 com segmentação em duas redes Docker:
-  - `edge_net`: conecta apenas Traefik e os 3 microsserviços FastAPI (somente portas `80`/`443` do Traefik expostas ao host).
+  - `edge_net`: conecta Traefik, Authelia e os 3 microsserviços FastAPI (somente portas `80`/`443` do Traefik expostas ao host).
   - `internal_net` (`internal: true`): isola PostgreSQL (3x), RabbitMQ, LocalStack e stack de observabilidade.
 - **Observabilidade:** OpenTelemetry (OTLP) -> OTel Collector -> Prometheus (métricas) + Grafana Tempo (traces) + Grafana (dashboards provisionados via código). Logs estruturados em JSON contendo `correlation_id` e `trace_id`.
 - **Testes:** `pytest`, `pytest-asyncio`, `httpx` (`AsyncClient`) e `testcontainers` (PostgreSQL + RabbitMQ) para testes de integração.

@@ -19,6 +19,7 @@ Todo tráfego externo entra exclusivamente pelo **Traefik v3** nas portas `80` (
 
 - **Convenção de Prefixo:** Os routers FastAPI montam diretamente `/api/v1/orders`, `/api/v1/payments` e `/api/v1/invoices`; o Traefik encaminha o path integral sem `stripPrefix`.
 - **Isolamento de Infraestrutura:** `orders_db`, `payments_db`, `invoices_db`, `rabbitmq`, `localstack`, `otel-collector`, `prometheus`, `tempo` e `grafana` residem exclusivamente na `internal_net` (`internal: true`).
+  - **Exceção restrita ao ambiente de desenvolvimento local:** `rabbitmq` (`127.0.0.1:15672`) e `localstack` (`127.0.0.1:4566`) podem fazer bind exclusivo em `127.0.0.1` (loopback do host, nunca `0.0.0.0`) para acesso local à Management UI e download de Pre-signed URLs, mantendo isolamento total na `internal_net` em produção.
 - **Exposição por Princípio do Menor Privilégio:** `providers.docker.exposedByDefault: false` no Traefik; apenas containers explicitamente anotados com `traefik.enable=true` são roteados.
 
 ### 1.2 Autenticação OIDC 1.0 e Validação JWT via JWKS
