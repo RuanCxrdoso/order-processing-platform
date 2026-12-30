@@ -63,3 +63,5 @@ volumes/
 *.swo
 .DS_Store
 Thumbs.db
+
+ROADMAP.md
